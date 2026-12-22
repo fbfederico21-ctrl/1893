@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trasferte Genoa — le tue trasferte</title>
+<meta name="description" content="Ricostruisci la tua storia di tifoso, trasferta dopo trasferta.">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="top-inner"><a class="brand" href="#trasferte" aria-label="Trasferte Genoa"><span class="brand-emblem" aria-hidden="true"><i></i><i></i></span><span>TRASFERTE<span class="brand-second">GENOA</span></span></a><span class="edition">Le tue trasferte</span><button class="nav-btn" id="backupTop" hidden>Backup</button></div></header>
+<section id="gate">
+<div class="welcome"><span class="eyebrow">TRASFERTE GENOA</span><h1>Una vita<br>in trasferta.</h1><p>Le partite, gli stadi e i ricordi di ogni stagione rossoblù.</p></div>
+<div class="panel login">
+<div class="tabs"><button class="tab active" id="loginMode">Accedi</button><button class="tab" id="signupMode">Registrati</button></div>
+<div id="personal" hidden><label>Nome<input id="first" autocomplete="given-name" maxlength="60"></label><label>Nome utente<input id="nickname" maxlength="40"></label><label>Data di nascita<input type="date" id="born"></label></div>
+<label>Email<input id="mail" type="email" autocomplete="email"></label>
+<label>Password<input id="pwd" type="password" autocomplete="current-password"></label>
+<p id="health" class="small muted" role="status">Verifica del servizio di accesso…</p>
+<p id="authMsg" class="small" role="status">Prima volta? Scegli Registrati qui sopra.</p>
+<button class="primary wide" id="enter" disabled>Accedi</button>
+<button id="guest" class="secondary wide" disabled>Continua come ospite</button>
+<p class="small muted">Come ospite salvi solo su questo browser.</p>
+</div></section>
+<main class="shell" hidden>
+<div id="accountBar"><b id="identity"></b><span id="sync" role="status"></span><button hidden id="retry" class="secondary">Riprova</button><button id="leave" class="secondary">Esci</button></div>
+<dialog id="birth" aria-labelledby="birthTitle">
+<div id="birthForm">
+<span class="brand-emblem" aria-hidden="true"><i></i><i></i></span>
+<h2 id="birthTitle">Quando sei nato?</h2>
+<p>Vedrai solo le partite giocate dalla tua nascita in poi.</p>
+<label for="dob">Data di nascita</label>
+<input id="dob" type="date" min="0001-01-01" required>
+<p class="small muted"><span id="where">La data resta in questo browser.</span> Puoi cambiarla in qualsiasi momento.</p>
+<p id="birthError" class="error" role="alert" hidden></p><button id="startBirth" type="button" class="primary wide">Inizia</button>
+<button type="button" class="secondary wide" id="skip">Mostra tutto l’archivio</button>
+</div></dialog>
+<section class="hero"><div class="hero-content"><span id="since" class="eyebrow">DAL 1970/71</span><h1>Una vita<br>in trasferta.</h1><p>Ritrova le partite che hai vissuto al seguito del Genoa. Una stagione alla volta.</p></div><div class="hero-side"><span class="total-number" id="heroTotal">0</span><span>trasferte ricordate</span><div class="hero-mini"><span id="heroStadiums">0</span> stadi identificati</div></div></section>
+<button id="editBirth" class="secondary">Modifica filtro di nascita</button><div class="notice" id="dataNotice"><strong>Archivio in costruzione</strong><span>Stagioni pilota: 1970/71 e 2023/24. Le altre saranno aggiunte con fonti documentate.</span></div>
+<nav class="tabs" aria-label="Sezioni"><button class="tab active" data-tab="trasferte" aria-selected="true">Partite</button><button class="tab" data-tab="statistiche" aria-selected="false">Le mie trasferte</button><button class="tab" data-tab="archivio" aria-selected="false">Archivio e backup</button></nav>
+<section id="trasferte" class="view">
+<div class="workspace-grid">
+<div class="main-col">
+<section class="panel season-panel"><div class="panel-heading"><div><div class="subtle">STAGIONE</div><h2 id="seasonTitle">1970/71</h2></div><div class="season-arrows"><button id="prevSeason" aria-label="Stagione precedente">←</button><button id="nextSeason" aria-label="Stagione successiva">→</button></div></div><label class="sr-only" for="seasonSelect">Seleziona stagione</label><select id="seasonSelect"></select><div class="season-progress"><span id="seasonProgressText"></span><strong id="seasonProgressPct"></strong></div><div class="progress-track"><div id="seasonProgressBar"></div></div><p class="muted small" id="seasonStatus"></p></section>
+<div class="list-header"><div><h2>Partite</h2><p id="listCount" class="muted small"></p></div><button class="primary" id="addBtn">+ Aggiungi partita</button></div>
+<div class="filters"><label><span>Competizione</span><select id="competitionFilter"></select></label><label><span>Risposta</span><select id="answerFilter"><option value="">Tutte</option><option value="empty">Da segnare</option><option value="si">C'ero</option><option value="no">Non c'ero</option><option value="non_ricordo">Non ricordo</option></select></label></div>
+<div id="matchList" class="match-list"></div>
+</div>
+<aside class="side-col"><section class="panel"><div class="subtle">LE TUE TRASFERTE</div><h2>Il bilancio</h2><div class="summary-numbers"><div><strong id="sideYes">0</strong><span>C'ero</span></div><div><strong id="sideNo">0</strong><span>Non c'ero</span></div><div><strong id="sideMaybe">0</strong><span>Non ricordo</span></div></div><div class="divider"></div><div class="bilan"><span>Partite con risposta</span><strong id="sideAnswered">0 / 39</strong></div><div class="progress-track"><div id="globalProgress"></div></div><p class="small muted" id="sideNote">Avanzamento sui dati già disponibili.</p><button class="secondary wide" data-tab="statistiche">Scopri le tue statistiche →</button></section>
+<section class="panel pilot-nav"><h3>Stagioni disponibili</h3><div id="availableSeasons"></div></section></aside>
+</div>
+</section>
+<section id="statistiche" class="view" hidden><div id="stats"></div></section>
+<section id="archivio" class="view" hidden><div class="archive-grid"><section class="panel"><h2>Copertura dell'archivio</h2><p class="muted">Una raccolta in evoluzione. Le stagioni e i dati mancanti non vengono inventati.</p><div id="archiveStats" class="archive-stats"></div><h3>Perimetro</h3><ul class="clean-list"><li>1970/71–2009/10: campionato e tutte le coppe ufficiali.</li><li>Dal 2010/11: anche le amichevoli.</li><li>Derby in casa della Sampdoria e partite interne giocate fuori Genova incluse.</li></ul></section><section class="panel"><h2>Il tuo backup</h2><p class="muted"><span id="backupHint">I tuoi dati restano nel browser di questo dispositivo.</span> Salva un file di backup ogni tanto: serve anche se cambierai telefono o browser.</p><button class="primary wide" id="exportBtn">Esporta backup JSON</button><label class="secondary wide file-label">Importa backup JSON<input id="importInput" type="file" accept=".json,application/json"></label><p class="small muted" id="storageStatus" role="status"></p><div class="divider"></div><h3>Fonti e verifica</h3><p class="muted">Ogni scheda mostra le fonti. I dati da controllare sono esplicitamente indicati.</p><p class="small"><a href="https://www.transfermarkt.it/genua-cfc/spielplan/verein/252/saison_id/1970" target="_blank" rel="noopener">Archivio 1970/71</a> · <a href="https://www.repubblica.it/sport/dirette/calcio/serie-a-2023/calendario/genoa-t990/" target="_blank" rel="noopener">Calendario Serie A 2023/24</a> · <a href="https://it.wikipedia.org/wiki/Genoa_Cricket_and_Football_Club_2023-2024" target="_blank" rel="noopener">Stadi e referti 2023/24</a></p></section></div></section>
+</main>
+<footer>Trasferte Genoa · Progetto di tifosi, non ufficiale. <span>Le statistiche riflettono esclusivamente i dati disponibili.</span></footer>
+<dialog id="addDialog"><form id="addForm"><div class="dialog-header"><h2>Aggiungi una partita</h2><button type="button" class="icon-btn" id="closeDialog" aria-label="Chiudi">×</button></div><p class="muted small">Per partite non ancora presenti nell'archivio. I dati inseriti sono personali e non verificati.</p><div class="form-grid"><label>Stagione<select name="stagione" id="formSeason" required></select></label><label>Data effettiva<input type="date" name="data" required></label><label>Avversario<input name="avversario" maxlength="80" required placeholder="Es. Lazio"></label><label>Competizione<input name="competizione" maxlength="80" required placeholder="Es. Coppa Italia"></label><label>Tipo<select name="tipo"><option value="ufficiale">Ufficiale</option><option value="amichevole">Amichevole</option></select></label><label>Luogo<select name="ruolo"><option value="trasferta">Trasferta</option><option value="neutro">Campo neutro</option><option value="casa_altrove">Gara in casa fuori Genova</option></select></label><label>Città<input name="citta" maxlength="80"></label><label>Stadio (se noto)<input name="stadio_personale" maxlength="120" list="stadiumOptions"><datalist id="stadiumOptions"></datalist></label><label>Risultato (casa–ospite)<input name="risultato" maxlength="30" placeholder="Es. 1-0"></label><label>Fonte / riferimento<input name="fonte" maxlength="500" placeholder="Facoltativo"></label></div><p id="formError" class="error" role="alert"></p><div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">Annulla</button><button type="submit" class="primary">Salva partita</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
